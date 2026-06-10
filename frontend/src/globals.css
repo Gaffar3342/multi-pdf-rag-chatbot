@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  @apply bg-slate-950 text-slate-50 antialiased;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Ambient background mesh */
+.app-mesh {
+  background:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(59, 130, 246, 0.15), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(139, 92, 246, 0.12), transparent),
+    radial-gradient(ellipse 50% 30% at 50% 50%, rgba(16, 185, 129, 0.05), transparent);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(71, 85, 105);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(100, 116, 139);
+}
+
+/* Buttons */
+.btn-primary {
+  @apply px-5 py-2.5 rounded-xl font-medium text-sm text-white transition-all duration-200;
+  @apply bg-gradient-to-r from-blue-500 to-indigo-600;
+  @apply hover:from-blue-400 hover:to-indigo-500 hover:shadow-lg hover:shadow-blue-500/25;
+  @apply active:scale-[0.98];
+}
+
+.btn-secondary {
+  @apply px-5 py-2.5 rounded-xl font-medium text-sm transition-all duration-200;
+  @apply bg-slate-800 text-slate-200 border border-slate-700;
+  @apply hover:bg-slate-700 hover:border-slate-600;
+}
+
+/* Cards */
+.card {
+  @apply p-5 rounded-2xl bg-slate-900/80 border border-slate-800/80 backdrop-blur-sm;
+}
+
+.card-hover {
+  @apply p-5 rounded-2xl bg-slate-900/60 border border-slate-800/60 backdrop-blur-sm;
+  @apply transition-all duration-200 hover:bg-slate-800/60 hover:border-slate-700/80 hover:shadow-lg hover:shadow-slate-900/50;
+}
+
+/* Chat messages */
+.message-bubble {
+  @apply px-4 py-3 rounded-2xl shadow-sm;
+}
+
+.message-user {
+  @apply bg-gradient-to-br from-blue-600 to-indigo-700 text-white rounded-br-md;
+}
+
+.message-ai {
+  @apply bg-slate-800/80 border border-slate-700/50 text-slate-100 rounded-bl-md backdrop-blur-sm;
+}
+
+/* Prose for markdown */
+.prose-dark {
+  @apply text-slate-200 leading-relaxed;
+}
+
+.prose-dark p {
+  @apply mb-2 last:mb-0;
+}
+
+.prose-dark h1, .prose-dark h2, .prose-dark h3 {
+  @apply font-semibold text-slate-50 mt-3 mb-2;
+}
+
+.prose-dark strong {
+  @apply text-slate-50 font-semibold;
+}
+
+/* Animations */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-6px); opacity: 1; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+.animate-typing {
+  animation: typing 1.4s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 1s linear infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.glass-panel {
+  @apply bg-slate-900/70 backdrop-blur-xl border border-slate-800/50;
+}
